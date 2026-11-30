@@ -25,6 +25,10 @@
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const isActive = p => p.active !== false;
   const DELETE_CODE = '1234';
+  const SESSION_KEY = 'stocklab.session';
+  let session = null;
+  try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch { session = null; }
+  if (!session) { location.replace('login.html'); return; }
   let data;
   try { const saved = JSON.parse(localStorage.getItem(KEY)); data = saved?.products && saved?.movements ? saved : initialData(); }
   catch { data = initialData(); }
@@ -64,5 +68,9 @@
   $('move-btn').addEventListener('click',openMovement);$('movement-form').addEventListener('submit',saveMovement);
   $('export-btn').addEventListener('click',exportCsv);
   $('reset-btn').addEventListener('click',()=>{if(confirm('Restaurar os dados iniciais da demonstração? As alterações feitas neste navegador serão perdidas.')){data=initialData();persist();$('search-input').value='';$('category-filter').value='';render();notify('Dados da demonstração restaurados.');}});
+  function showApp(){document.body.classList.remove('logged-out');$('avatar').textContent=session.initials;$('avatar').title=session.name;$('user-name').textContent=session.name;}
+  function logout(){try{sessionStorage.removeItem(SESSION_KEY);}catch{}location.href='login.html';}
+  $('logout-btn').addEventListener('click',logout);
   render();
+  showApp();
 })();
