@@ -163,6 +163,14 @@ body {
     color: #5b52c6;
 }
 
+.login-notice {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #8c95a6;
+}
+
 .login-footer {
     color: #7587a9;
     font-size: 10px;
