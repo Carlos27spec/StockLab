@@ -1,4 +1,4 @@
-/* StockLab v1.4 - cenário fictício para continuidade de projeto. */
+/* StockLab v1.5 - cenário fictício para continuidade de projeto. */
 (() => {
   'use strict';
   const KEY = 'stocklab.demo.v14';
@@ -25,10 +25,15 @@
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const isActive = p => p.active !== false;
   const DELETE_CODE = '1234';
-  const SESSION_KEY = 'stocklab.session';
+  const SESSION_KEY = window.ENV?.SESSION_KEY;
+  if (!SESSION_KEY) { document.body.classList.remove('logged-out'); document.body.innerHTML='<p style="font-family:sans-serif;padding:40px;text-align:center">Não foi possível ler as configurações do arquivo .env.<br>Abra o site pelo servidor: rode <b>node server.js</b> e acesse <b>http://localhost:3000</b>.</p>'; return; }
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch { session = null; }
   if (!session) { location.replace('login.html'); return; }
+  const SETTINGS_KEY = 'stocklab.settings';
+  const defaultSettings = () => ({theme:'light',lowStock:5,displayName:''});
+  let settings = defaultSettings();
+  try { settings = {...defaultSettings(), ...JSON.parse(localStorage.getItem(SETTINGS_KEY))}; } catch { settings = defaultSettings(); }
   let data;
   try { const saved = JSON.parse(localStorage.getItem(KEY)); data = saved?.products && saved?.movements ? saved : initialData(); }
   catch { data = initialData(); }
@@ -36,14 +41,14 @@
   let currentTab='inicio';
   let notificationTimer;
   function notify(message) { const el=$('toast'); el.textContent=message; el.classList.add('visible'); clearTimeout(notificationTimer); notificationTimer=setTimeout(()=>el.classList.remove('visible'),3500); }
-  function tab(name){ currentTab=name; for(const b of document.querySelectorAll('.nav-link')) b.classList.toggle('active',b.dataset.tab===name); for(const s of document.querySelectorAll('.tab-content')) s.classList.toggle('hidden',s.id!==`tab-${name}`); const titles={inicio:['Visão geral','Visão geral do estoque','Acompanhe os produtos, o saldo disponível e as últimas movimentações.'],produtos:['Produtos','Catálogo de produtos','Cadastre e mantenha as informações dos itens comercializados.'],movimentacoes:['Movimentações','Entradas e saídas','Consulte o histórico de movimentações e registre novas operações.'],sobre:['Sobre o sistema','Conheça o StockLab','Informações para a equipe responsável pela evolução desta solução.']}; const [crumb,title,desc]=titles[name]; $('crumb').textContent=crumb;$('page-title').textContent=title;$('page-description').textContent=desc;render(); }
-  const status = p => !isActive(p) ? ['Inativo','zero'] : p.stock===0 ? ['Sem estoque','zero'] : p.stock<5 ? ['Estoque baixo','low'] : ['Disponível','good'];
+  function tab(name){ currentTab=name; for(const b of document.querySelectorAll('.nav-link')) b.classList.toggle('active',b.dataset.tab===name); for(const s of document.querySelectorAll('.tab-content')) s.classList.toggle('hidden',s.id!==`tab-${name}`); const titles={inicio:['Visão geral','Visão geral do estoque','Acompanhe os produtos, o saldo disponível e as últimas movimentações.'],produtos:['Produtos','Catálogo de produtos','Cadastre e mantenha as informações dos itens comercializados.'],movimentacoes:['Movimentações','Entradas e saídas','Consulte o histórico de movimentações e registre novas operações.'],configuracoes:['Configurações','Configurações do sistema','Ajuste as preferências de uso do StockLab neste navegador.'],sobre:['Sobre o sistema','Conheça o StockLab','Informações para a equipe responsável pela evolução desta solução.']}; const [crumb,title,desc]=titles[name]; $('crumb').textContent=crumb;$('page-title').textContent=title;$('page-description').textContent=desc;if(name==='configuracoes')fillSettings();render(); }
+  const status = p => !isActive(p) ? ['Inativo','zero'] : p.stock===0 ? ['Sem estoque','zero'] : p.stock<settings.lowStock ? ['Estoque baixo','low'] : ['Disponível','good'];
   function render(){
     $('metric-products').textContent=number(data.products.length);
     $('metric-units').textContent=number(data.products.reduce((sum,p)=>sum+p.stock,0));
     $('metric-value').textContent=money(data.products.reduce((sum,p)=>sum+p.price*p.stock,0));
-    $('metric-alerts').textContent=number(data.products.filter(p=>p.stock<5).length);
-    const low=data.products.filter(p=>isActive(p)&&p.stock<5).sort((a,b)=>a.stock-b.stock);
+    $('metric-alerts').textContent=number(data.products.filter(p=>p.stock<settings.lowStock).length);
+    const low=data.products.filter(p=>isActive(p)&&p.stock<settings.lowStock).sort((a,b)=>a.stock-b.stock);
     $('low-stock-list').innerHTML=low.length?low.map(p=>`<div class="item-row"><div><div class="item-name">${escape(p.name)}</div><div class="item-sub">${escape(p.sku)} · ${escape(p.category)}</div></div><span class="qty-tag">${number(p.stock)} unidade(s)</span></div>`).join(''):'<div class="empty">Nenhum produto em atenção neste momento.</div>';
     const latest=[...data.movements].reverse().slice(0,4);
     $('recent-movements').innerHTML=latest.length?latest.map(m=>`<div class="item-row"><div class="movement-meta"><span class="movement-type ${m.type==='saida'?'saida':''}">${m.type==='saida'?'↗':'↙'}</span><div><div class="item-name">${escape(m.product)}</div><div class="item-sub">${m.type==='saida'?'Saída':'Entrada'} · ${new Date(m.date).toLocaleDateString('pt-BR')}</div></div></div><strong>${m.type==='saida'?'-':'+'}${number(m.quantity)}</strong></div>`).join(''):'<div class="empty">Ainda não há movimentações registradas.</div>';
@@ -68,9 +73,16 @@
   $('move-btn').addEventListener('click',openMovement);$('movement-form').addEventListener('submit',saveMovement);
   $('export-btn').addEventListener('click',exportCsv);
   $('reset-btn').addEventListener('click',()=>{if(confirm('Restaurar os dados iniciais da demonstração? As alterações feitas neste navegador serão perdidas.')){data=initialData();persist();$('search-input').value='';$('category-filter').value='';render();notify('Dados da demonstração restaurados.');}});
-  function showApp(){document.body.classList.remove('logged-out');$('avatar').textContent=session.initials;$('avatar').title=session.name;$('user-name').textContent=session.name;}
+  function showApp(){document.body.classList.remove('logged-out');$('avatar').textContent=session.initials;$('avatar').title=session.name;$('user-name').textContent=settings.displayName||session.name;}
   function logout(){try{sessionStorage.removeItem(SESSION_KEY);}catch{}location.href='login.html';}
   $('logout-btn').addEventListener('click',logout);
+  function applySettings(){document.body.classList.toggle('dark',settings.theme==='dark');}
+  function fillSettings(){for(const r of document.querySelectorAll('input[name=theme]'))r.checked=r.value===settings.theme;$('set-low-stock').value=settings.lowStock;$('set-user').value=session.name;$('set-display-name').value=settings.displayName;}
+  function saveSettings(event){event.preventDefault();const theme=document.querySelector('input[name=theme]:checked')?.value||'light',lowStock=Number($('set-low-stock').value),displayName=$('set-display-name').value.trim();if(!Number.isInteger(lowStock)||lowStock<1||lowStock>999){notify('Informe um nível mínimo entre 1 e 999.');return;}settings={theme,lowStock,displayName};try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch{notify('O navegador não conseguiu salvar as configurações.');return;}applySettings();showApp();render();notify('Configurações salvas com sucesso.');}
+  function resetSettings(){settings=defaultSettings();try{localStorage.removeItem(SETTINGS_KEY);}catch{}fillSettings();applySettings();showApp();render();notify('Configurações restauradas para o padrão.');}
+  $('settings-form').addEventListener('submit',saveSettings);
+  $('settings-reset').addEventListener('click',resetSettings);
+  applySettings();
   render();
   showApp();
 })();

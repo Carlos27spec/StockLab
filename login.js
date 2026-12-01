@@ -1,9 +1,11 @@
-/* StockLab - tela de login */
+/* StockLab - tela de login (demonstração). */
 (() => {
   'use strict';
-  const SESSION_KEY = 'stocklab.session';
+  const SESSION_KEY = window.ENV?.SESSION_KEY;
+  if (!SESSION_KEY) { document.body.classList.remove('logged-out'); document.body.innerHTML='<p style="font-family:sans-serif;padding:40px;text-align:center">Não foi possível ler as configurações do arquivo .env.<br>Abra o site pelo servidor: rode <b>node server.js</b> e acesse <b>http://localhost:3000</b>.</p>'; return; }
   const USERS = [
-    {user:'adminastror',pass:'admin123',name:'Administrador',initials:'AD'}
+    {user:'adminastror',pass:'admin123',name:'Administrador',initials:'AD'},
+    {user:'dono',pass:'dono123',name:'Proprietário',initials:'PR'}
   ];
   const $ = id => document.getElementById(id);
 
