@@ -910,3 +910,256 @@ body.logged-out .layout {
         gap: 10px
     }
 }
+
+.settings-panel {
+    max-width: 850px
+}
+
+.settings-body {
+    padding: 0 24px 6px
+}
+
+.settings-group {
+    border-top: 1px solid var(--line);
+    padding: 20px 0
+}
+
+.settings-group h3 {
+    margin: 0 0 14px;
+    font-size: 13px
+}
+
+.theme-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+}
+
+.theme-option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px;
+    cursor: pointer
+}
+
+.theme-option:has(input:checked) {
+    border-color: #8275dd;
+    background: #f6f4ff
+}
+
+.theme-option input {
+    margin-top: 2px;
+    accent-color: var(--violet)
+}
+
+.theme-option b {
+    display: block;
+    font-size: 13px
+}
+
+.theme-option small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px
+}
+
+.settings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #525e72;
+    max-width: 380px
+}
+
+.settings-field input {
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid #dfe4ec;
+    background: #fff;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    outline-color: #8275dd
+}
+
+.settings-field input:disabled {
+    background: #f5f7fb;
+    color: var(--muted)
+}
+
+.settings-field small {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding: 18px 24px
+}
+
+@media(max-width:700px) {
+
+    .theme-options,
+    .settings-row {
+        grid-template-columns: 1fr
+    }
+
+    .settings-body {
+        padding: 0 16px 6px
+    }
+
+    .settings-actions {
+        padding: 16px
+    }
+}
+
+body.dark {
+    color-scheme: dark;
+    --bg: #0b1222;
+    --line: #24314b;
+    --text: #e4e9f4;
+    --muted: #93a0b8;
+    --shadow: 0 7px 24px rgba(0, 0, 0, .25)
+}
+
+body.dark .topbar,
+body.dark .stat-card,
+body.dark .panel,
+body.dark .dialog {
+    background: #131c30
+}
+
+body.dark .breadcrumbs strong,
+body.dark .user-name,
+body.dark td strong {
+    color: #e4e9f4
+}
+
+body.dark th {
+    background: #18233b;
+    color: #93a0b8
+}
+
+body.dark td {
+    color: #b5c0d4;
+    border-top-color: #22304a
+}
+
+body.dark .stat-icon {
+    background: #262a55;
+    color: #b1aafa
+}
+
+body.dark .stat-icon.warn {
+    background: #3b2e17;
+    color: #f0b35a
+}
+
+body.dark .button.ghost,
+body.dark .filters select,
+body.dark .searchbox,
+body.dark .form-grid input,
+body.dark .form-grid select,
+body.dark .settings-field input {
+    background: #0f1729;
+    border-color: #2a3955;
+    color: #d6deec
+}
+
+body.dark .button.ghost:hover {
+    background: #18233b
+}
+
+body.dark .searchbox input {
+    background: transparent;
+    color: #e4e9f4
+}
+
+body.dark .settings-field input:disabled {
+    background: #18233b;
+    color: #93a0b8
+}
+
+body.dark .form-grid label,
+body.dark .settings-field {
+    color: #b5c0d4
+}
+
+body.dark .theme-option:has(input:checked) {
+    background: #1d2147;
+    border-color: #7567ff
+}
+
+body.dark .note {
+    background: #1a1d3d;
+    color: #bdb7f2
+}
+
+body.dark .info-grid div,
+body.dark .item-row,
+body.dark .table-footer {
+    border-color: #24314b
+}
+
+body.dark .close-btn {
+    background: #1e2942;
+    color: #c2ccdd
+}
+
+body.dark .avatar {
+    background: #262a55;
+    color: #c9c3ff
+}
+
+body.dark .tag.blue {
+    background: #262a55;
+    color: #c9c3ff
+}
+
+body.dark .state-badge.good {
+    background: #12352a;
+    color: #5fd4a6
+}
+
+body.dark .state-badge.low,
+body.dark .qty-tag {
+    background: #3b2e17;
+    color: #f0b35a
+}
+
+body.dark .state-badge.zero {
+    background: #3c1e1e;
+    color: #f08a83
+}
+
+body.dark .movement-type {
+    background: #12352a;
+    color: #5fd4a6
+}
+
+body.dark .movement-type.saida {
+    background: #3b2a1d;
+    color: #f0a874
+}
+
+body.dark .demo {
+    background: #12352a;
+    color: #5fd4a6
+}
