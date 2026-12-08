@@ -1163,3 +1163,31 @@ body.dark .demo {
     background: #12352a;
     color: #5fd4a6
 }
+
+/* Níveis de acesso */
+.role-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: #6758ca;
+    background: #eeefff;
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+.readonly-tag {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+body.dark .role-tag {
+    background: #262a55;
+    color: #c9c3ff;
+}
+
+@media (max-width: 700px) {
+    .role-tag {
+        display: none;
+    }
+}
