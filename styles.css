@@ -262,11 +262,6 @@ h3 {
     line-height: 1.65
 }
 
-.hero-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center
-}
 
 .button {
     display: inline-flex;
@@ -839,14 +834,7 @@ footer {
         flex-direction: column
     }
 
-    .hero-actions {
-        width: 100%;
-        justify-content: flex-start
-    }
 
-    .hero-actions .button {
-        font-size: 11px
-    }
 
     .stat-grid {
         gap: 10px
@@ -1190,4 +1178,155 @@ body.dark .role-tag {
     .role-tag {
         display: none;
     }
+}
+
+/* Botões do catálogo (Exportar CSV e Novo produto) */
+.panel-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+/* Avatar clicável: abre Meu perfil */
+button.avatar {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800
+}
+
+button.avatar:hover {
+    box-shadow: 0 0 0 3px #d9d5fb
+}
+
+/* Meu perfil e Configurações */
+.settings-help {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0 0 12px
+}
+
+.settings-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px
+}
+
+.settings-inline-action {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 22px
+}
+
+.button.danger-text {
+    color: var(--red)
+}
+
+.permission-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px
+}
+
+.permission-list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px
+}
+
+.permission-list li span {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex: 0 0 20px
+}
+
+.permission-list li.yes span {
+    background: #eaf9f1;
+    color: #147a54
+}
+
+.permission-list li.no {
+    color: var(--muted)
+}
+
+.permission-list li.no span {
+    background: #f2f3f8;
+    color: #a0a6b2
+}
+
+.form-error {
+    min-height: 16px;
+    margin: 0 0 10px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 600
+}
+
+/* Campos adicionais do produto */
+.form-section {
+    margin: 6px 0 -4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text)
+}
+
+.form-section span {
+    font-weight: 400;
+    color: var(--muted)
+}
+
+.form-grid textarea {
+    border-radius: 8px;
+    border: 1px solid #dfe4ec;
+    background: #fff;
+    padding: 10px 12px;
+    font: inherit;
+    resize: vertical;
+    outline-color: #8275dd
+}
+
+body.dark .form-grid textarea {
+    background: #0f1729;
+    border-color: #2a3955;
+    color: #d6deec
+}
+
+body.dark .permission-list li.yes span {
+    background: #12352a;
+    color: #5fd4a6
+}
+
+body.dark .permission-list li.no span {
+    background: #1e2942;
+    color: #6b7891
+}
+
+@media (max-width: 700px) {
+    .permission-list {
+        grid-template-columns: 1fr
+    }
+
+    .settings-inline-action {
+        padding-top: 0
+    }
+}
+
+.settings-group .settings-row+.settings-row {
+    margin-top: 14px
 }
